@@ -4,7 +4,7 @@
 
 No sign-in or installation required. The graph opens while Python and SQLite load in your browser. Questions and preview changes stay in the current tab. Reload the page to start over.
 
-I built this ontology explorer to understand how an **ontology**, a **semantic layer**, and **governance** work together to make conversational analytics possible. I wanted to follow a question all the way from the words someone types to the records, calculation, and access decision behind the answer.
+I built this ontology explorer to show how an **ontology**, a **semantic layer**, and **governance** work together to make conversational analytics possible. I do this by allowing you to follow a question all the way from the words someone types to the records, calculation, and access decision behind the answer.
 
 > Which former employees still hold paid licenses?
 
