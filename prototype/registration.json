@@ -1,0 +1,152 @@
+{
+  "objects": {
+    "before": [
+      {
+        "object_type_id": "AppLicense",
+        "name": "AppLicense",
+        "domain": "IT"
+      },
+      {
+        "object_type_id": "Application",
+        "name": "Application",
+        "domain": "IT"
+      },
+      {
+        "object_type_id": "Department",
+        "name": "Department",
+        "domain": "HR"
+      },
+      {
+        "object_type_id": "Device",
+        "name": "Device",
+        "domain": "IT"
+      },
+      {
+        "object_type_id": "Employee",
+        "name": "Employee",
+        "domain": "HR"
+      },
+      {
+        "object_type_id": "PayrollRecord",
+        "name": "PayrollRecord",
+        "domain": "Finance"
+      }
+    ],
+    "after": [
+      {
+        "object_type_id": "AppLicense",
+        "name": "AppLicense",
+        "domain": "IT"
+      },
+      {
+        "object_type_id": "Application",
+        "name": "Application",
+        "domain": "IT"
+      },
+      {
+        "object_type_id": "Department",
+        "name": "Department",
+        "domain": "HR"
+      },
+      {
+        "object_type_id": "Device",
+        "name": "Device",
+        "domain": "IT"
+      },
+      {
+        "object_type_id": "Employee",
+        "name": "Employee",
+        "domain": "HR"
+      },
+      {
+        "object_type_id": "Expense",
+        "name": "Expense",
+        "domain": "Finance"
+      },
+      {
+        "object_type_id": "PayrollRecord",
+        "name": "PayrollRecord",
+        "domain": "Finance"
+      }
+    ],
+    "versions": [
+      1,
+      2
+    ]
+  },
+  "relationships": {
+    "before": [
+      {
+        "source_type": "AppLicense",
+        "predicate": "LICENSE_FOR",
+        "target_type": "Application"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "ASSIGNED_DEVICE",
+        "target_type": "Device"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "BELONGS_TO",
+        "target_type": "Department"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "HOLDS_LICENSE",
+        "target_type": "AppLicense"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "RECEIVES_PAYROLL",
+        "target_type": "PayrollRecord"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "REPORTS_TO",
+        "target_type": "Employee"
+      }
+    ],
+    "after": [
+      {
+        "source_type": "AppLicense",
+        "predicate": "LICENSE_FOR",
+        "target_type": "Application"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "ASSIGNED_DEVICE",
+        "target_type": "Device"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "BELONGS_TO",
+        "target_type": "Department"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "HOLDS_LICENSE",
+        "target_type": "AppLicense"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "RECEIVES_PAYROLL",
+        "target_type": "PayrollRecord"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "REPORTS_TO",
+        "target_type": "Employee"
+      },
+      {
+        "source_type": "Employee",
+        "predicate": "SUBMITS_EXPENSE",
+        "target_type": "Expense"
+      }
+    ],
+    "versions": [
+      1,
+      2
+    ]
+  }
+}

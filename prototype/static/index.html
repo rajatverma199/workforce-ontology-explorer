@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#302237" />
+    <title>Ontology Explorer · Workforce Graph</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23352639'/%3E%3Cpath d='m8 29 12-21 12 21H8Zm7-6h10' fill='none' stroke='%23ffbc8f' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/vendor/viz.js"></script>
+    <script defer src="/static/contribute.js"></script>
+    <script defer src="/static/ui.js"></script>
+  </head>
+  <body>
+    <aside class="rail">
+      <div class="brand">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <path
+            d="m5 32 16-26 16 26H5Zm9-8h14M14 18l9 14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linejoin="round"
+          /></svg
+        ><span>Workforce<br /><b>Graph</b></span>
+      </div>
+      <nav aria-label="Workspace">
+        <a href="#explorer" data-tab="explorer">Ontology Explorer</a
+        ><a href="#registry" data-tab="registry">Object Registry</a
+        ><a href="#semantics" data-tab="semantics">Semantic Layer</a
+        ><a href="#governance" data-tab="governance">Governance &amp; Evals</a>
+      </nav>
+      <div class="railfoot">
+        <div class="dbmark">▱</div>
+        <div id="data-source">Workforce Graph<span>Demo workspace</span></div>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <span>Workspace <i>/</i> <b id="crumb">Ontology Explorer</b></span
+        ><span class="source" id="status">Loading data source</span>
+      </header>
+      <div id="main" aria-live="polite">
+        <div class="loading">Loading your ontology data…</div>
+      </div>
+      <footer>
+        <span>Workforce Graph</span
+        ><span>Synthetic records · Snapshot 01 Dec 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>

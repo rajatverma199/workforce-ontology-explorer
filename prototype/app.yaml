@@ -1,0 +1,6 @@
+command: ["gunicorn", "--bind", "0.0.0.0:8000", "--threads", "8", "--timeout", "180", "app:app"]
+env:
+  - name: ATLAS_DATA_MODE
+    value: live
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.databricks/
+.ruff_cache/
+.env
+.env.*
+.databrickscfg
+/context_handoff*.md
