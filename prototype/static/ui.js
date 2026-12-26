@@ -123,6 +123,7 @@ const detailRow = (k, v) =>
 const objFor = (id) => catalog.objects.find((o) => o.object_type_id === id);
 const groupFor = (id) => objFor(id)?.domain || "Other";
 async function api(path, method = "GET", body) {
+  if (window.browserApi) return window.browserApi(path, method, body);
   const options = { method, cache: "no-store" };
   if (body !== undefined) {
     options.headers = { "Content-Type": "application/json" };
@@ -525,7 +526,7 @@ function governance() {
     '<section class="panel"><div class="panelhead"><h2>Evaluation suite</h2>' +
     button("Run evaluations", "run-evals") +
     '</div><div class="panelbody"><p class="small muted">Compare reference results, direct-report scope and restricted reads. Any security failure blocks release.</p><div id="evalresult"></div></div></section>' +
-    '<section class="panel"><div class="panelbody"><h3>Where enforcement happens</h3><p class="small muted">The server selects a permitted SQL statement before it reads data. Response guidance explains withheld fields and allows a partial answer when the request is separable. The selected persona controls this simulation.</p></div></section>'
+    '<section class="panel"><div class="panelbody"><h3>Where enforcement happens</h3><p class="small muted">The simulator selects a permitted SQL statement before it reads data. Response guidance explains withheld fields and allows a partial answer when the request is separable. The selected persona controls this simulation.</p></div></section>'
   );
 }
 function render() {
@@ -550,7 +551,7 @@ async function load(refresh = false) {
     const offline = data.mode === "offline";
     $("#status").hidden = offline;
     $("#status").textContent = offline ? "" : "Unity Catalog connected";
-    $("#data-source").innerHTML = offline ? "Local SQLite<span>Synthetic snapshot</span>" : "Databricks<span>Unity Catalog workspace</span>";
+    $("#data-source").innerHTML = offline ? (window.browserApi ? "Browser SQLite<span>Synthetic snapshot</span>" : "Local SQLite<span>Synthetic snapshot</span>") : "Databricks<span>Unity Catalog workspace</span>";
     render();
   } catch (e) {
     if (v !== loadVersion) return;

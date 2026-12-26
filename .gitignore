@@ -8,3 +8,4 @@ __pycache__/
 .env.*
 .databrickscfg
 /context_handoff*.md
+.site-build/

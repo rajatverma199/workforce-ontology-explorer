@@ -1,5 +1,9 @@
 # Workforce Graph
 
+**[Try the live demo](https://workforce-ontology-explorer.rajver.chatgpt.site/)** · [Ask a workforce question](https://workforce-ontology-explorer.rajver.chatgpt.site/#semantics) · [Test access rules](https://workforce-ontology-explorer.rajver.chatgpt.site/#governance)
+
+No sign-in or installation required. The graph opens while Python and SQLite load in your browser. Questions and preview changes stay in the current tab. Reload the page to start over.
+
 I built this ontology explorer to understand how an **ontology**, a **semantic layer**, and **governance** work together to make conversational analytics possible. I wanted to follow a question all the way from the words someone types to the records, calculation, and access decision behind the answer.
 
 > Which former employees still hold paid licenses?
@@ -34,7 +38,7 @@ Open [Workforce Graph](http://127.0.0.1:8785). After setup, the demo runs offlin
 
 1. In **Semantic Layer**, select **License cleanup** and click **Ask**. Expand **Query and parameters** to see the SQL behind the $60 total.
 2. Click **Explore Jules Fern** to follow the two assignments. Switch to **Type graph** to see the same relationship defined for every employee.
-3. In **Governance & Evals**, test the license question as IT Admin and then Employee. Next, select Manager and ask for the team’s devices and payroll. The server runs only the device query for two direct reports and explains why it withheld pay.
+3. In **Governance & Evals**, test the license question as IT Admin and then Employee. Next, select Manager and ask for the team’s devices and payroll. The simulator runs only the device query for two direct reports and explains why it withheld pay.
 4. Click **Run evaluations**. The ten cases check results, access decisions, and which queries ran. A denial must make zero reads. A partial response fails if it reads payroll and merely hides it from the answer.
 
 [View the governance simulator](docs/governance.jpg)
@@ -65,6 +69,17 @@ This preview lives in your browser session. **Reset preview** removes it. The [c
 - [Metric definitions](prototype/semantics.py) specify what each row represents, how to aggregate it, and which dimensions to use. SQLite uses the same aggregate expressions as the Databricks metric views.
 - [Question handling](prototype/questions.py) matches supported wording to reviewed SQL and binds filter values as parameters. Unsupported questions return guidance without running a query. There is no LLM or multi-turn chat.
 - [Policy rules](prototype/policy.py) apply **only inside the governance simulator**. The explorer and question workbench are separate tools for inspecting synthetic data. A production system would need authenticated user identities and enforced data permissions across every query path.
+
+## Build the browser demo
+
+The [browser adapter](browser/) runs the same Python question handling, policy rules, and evaluations in a Web Worker using Pyodide. It reads the bundled SQLite snapshot. The public demo includes all synthetic records, so the simulated roles are for learning only.
+
+After the local setup above, with npm and curl available, run the following commands to serve a static copy at [localhost:8794](http://127.0.0.1:8794/).
+
+```sh
+.venv/bin/python scripts/build_site.py
+.venv/bin/python -m http.server 8794 --bind 127.0.0.1 --directory .site-build/workforce-ontology-explorer/dist
+```
 
 ## Verify the demo
 
