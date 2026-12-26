@@ -4,7 +4,11 @@
 
 No sign-in or installation required. The graph opens while Python and SQLite load in your browser. Questions and preview changes stay in the current tab. Reload the page to start over.
 
-I built this ontology explorer to show how an **ontology**, a **semantic layer**, and **governance** work together to make conversational analytics possible. I do this by allowing you to follow a question all the way from the words someone types to the records, calculation, and access decision behind the answer.
+Conversational analytics depends on more than a model’s ability to generate SQL. It requires a shared understanding of the business, consistent definitions of metrics, and explicit rules governing access to information.
+
+An **ontology** defines what business objects exist and how they relate. A **semantic layer** defines how business concepts are measured. **Governance** determines what information a user is entitled to access and how the system should respond when access is restricted.
+
+I built Workforce Graph to demonstrate how these three capabilities come together in a working conversational analytics experience.
 
 > Which former employees still hold paid licenses?
 
