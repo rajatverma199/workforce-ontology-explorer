@@ -31,6 +31,13 @@ class OfflineDemoTest(unittest.TestCase):
                 client()
             with browser.get("/") as response:
                 self.assertIn("Workforce Graph", response.text)
+                self.assertIn("Order to Cash", response.text)
+            for path, label in (("/workforce.html", "Workforce Graph"), ("/orders.html", "Order to Cash")):
+                with browser.get(path) as response:
+                    self.assertIn(label, response.text)
+            with browser.get("/static/orders/app.mjs") as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("javascript", response.mimetype)
             for asset in ("style.css", "ui.js", "vendor/viz.js"):
                 with browser.get("/static/" + asset) as response:
                     self.assertEqual(response.status_code, 200)

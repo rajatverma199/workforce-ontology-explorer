@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ontology Explorer</title>
+    <meta
+      name="description"
+      content="Explore business objects and relationships, trace calculations to source records, and test how governance shapes answers."
+    />
+    <link rel="stylesheet" href="./static/explorer/base.css" />
+    <script>
+      if (/^#(explorer|registry|semantics|governance)$/.test(location.hash))
+        location.replace("./workforce.html" + location.hash);
+    </script>
+    <script type="module" src="./static/explorer/home.mjs"></script>
+  </head>
+  <body>
+    <main class="wrap home">
+      <h1>Explore a business domain</h1>
+      <p class="lead">
+        Start with a question. Follow the relationships behind the answer and
+        check who can see it.
+      </p>
+      <section class="projects" aria-label="Domains">
+        <a class="project" href="./orders.html">
+          <div class="preview" id="sales"></div>
+          <div class="caption">
+            <h2>Order to Cash</h2>
+            <p>
+              How much of a shipped order is overdue, and how much still needs
+              an invoice?
+            </p>
+            <span>Explore orders</span>
+          </div>
+        </a>
+        <a class="project" href="./workforce.html">
+          <div class="preview" id="people"></div>
+          <div class="caption">
+            <h2>Workforce Graph</h2>
+            <p>
+              Which former employees still have paid software licenses, and what
+              do they cost?
+            </p>
+            <span>Explore workforce</span>
+          </div>
+        </a>
+      </section>
+      <details class="primer">
+        <summary>How do the layers fit together?</summary>
+        <div>
+          <p>
+            <b>Ontology</b> defines the objects and their relationships. A sales
+            order contains items. Each item can ship in multiple deliveries.
+          </p>
+          <p>
+            <b>Knowledge graph</b> connects specific records using those
+            relationships. You can follow one order into the deliveries that
+            fulfilled it.
+          </p>
+          <p>
+            <b>Semantics</b> defines a measure and what to count once. An
+            overdue balance includes only unpaid amounts past their due date.
+          </p>
+          <p>
+            <b>Governance</b> determines which sources and answers a role can
+            use. Try the same question with a different role.
+          </p>
+        </div>
+      </details>
+      <footer>
+        All records are fictional. Access rules are simulated in the demos.
+      </footer>
+    </main>
+  </body>
+</html>

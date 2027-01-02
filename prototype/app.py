@@ -33,6 +33,16 @@ def load_registry(refresh=False):
 
 @app.get("/")
 def home():
+    return send_from_directory(app.static_folder, "home.html")
+
+
+@app.get("/orders.html")
+def orders():
+    return send_from_directory(app.static_folder, "orders.html")
+
+
+@app.get("/workforce.html")
+def workforce():
     return send_from_directory(app.static_folder, "index.html")
 
 

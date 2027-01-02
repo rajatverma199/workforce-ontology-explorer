@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Order to Cash · Ontology Explorer</title>
+    <meta
+      name="description"
+      content="Follow a sales order through logistics, billing and collections. Check which amounts are overdue and inspect the source records."
+    />
+    <link rel="stylesheet" href="./static/explorer/base.css" />
+    <link rel="stylesheet" href="./static/orders/orders.css" />
+    <script type="module" src="./static/orders/app.mjs"></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="filters">
+        <div>
+          <h1>Order to Cash</h1>
+          <p>Trace a sales order across logistics, billing and finance.</p>
+        </div>
+        <div id="controls"></div>
+      </div>
+      <div id="metrics" aria-label="Order totals in USD"></div>
+      <div id="notice" aria-live="polite"></div>
+      <div class="workspace">
+        <section class="panel">
+          <nav id="views" aria-label="Explore order"></nav>
+          <div id="canvas"></div>
+        </section>
+        <aside
+          class="panel"
+          id="detail"
+          aria-label="Inspector"
+          tabindex="-1"
+        ></aside>
+      </div>
+      <footer>
+        <span>Synthetic data · 1 Dec 2026 at 12:00 UTC · USD</span>
+        <a
+          href="https://github.com/rajatverma199/ontology-explorer/blob/main/docs/order-to-cash.md"
+          >Model assumptions</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

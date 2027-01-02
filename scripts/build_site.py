@@ -18,7 +18,7 @@ os.environ["ATLAS_DATA_MODE"] = "offline"
 from app import app
 
 VERSION = "0.29.3"
-OUTPUT = ROOT / ".site-build/workforce-ontology-explorer/dist"
+OUTPUT = ROOT / ".site-build/ontology-explorer/dist"
 
 
 def runtime(directory):
@@ -47,11 +47,13 @@ def runtime(directory):
 def build(out=OUTPUT):
     out.mkdir(parents=True, exist_ok=True)
     static = PROTO / "static"
-    shutil.copytree(static, out / "static", dirs_exist_ok=True, ignore=shutil.ignore_patterns("index.html"))
+    shutil.copytree(static, out / "static", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.html"))
     html = (static / "index.html").read_text().replace('"/static/', '"./static/')
     html = html.replace('<script defer src="./static/ui.js">',
                         '<script defer src="./client.js"></script>\n    <script defer src="./static/ui.js">')
-    (out / "index.html").write_text(html)
+    (out / "workforce.html").write_text(html)
+    shutil.copy(static / "home.html", out / "index.html")
+    shutil.copy(static / "orders.html", out / "orders.html")
     for name in ("client.js", "worker.js"):
         shutil.copy(ROOT / "browser" / name, out / name)
     catalog = app.test_client().get("/api/catalog")

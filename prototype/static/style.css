@@ -851,3 +851,11 @@ summary:focus-visible {
 .contribution-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-bottom:12px}
 #contribute-form .field input, #contribute-form .field select {width:100%}
 #contribution-error:not(:empty), #metric-preview:not(:empty) {margin-top:12px}
+
+.domains {
+  color: #ffd5b5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 0 12px 14px;
+  font-size: .94rem;
+}

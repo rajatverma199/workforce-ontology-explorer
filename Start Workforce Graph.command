@@ -4,7 +4,7 @@ set -eu
 cd "${0:A:h}"
 url=http://127.0.0.1:8785
 if [[ "$(curl --noproxy '*' -fsS --max-time 2 "$url/api/mode" 2>/dev/null || true)" == offline ]]; then
-  open "$url"
+  open "$url/workforce.html"
   exit 0
 fi
 if lsof -nP -iTCP:8785 -sTCP:LISTEN >/dev/null 2>&1; then
@@ -20,7 +20,7 @@ print "Opening Workforce Graph at $url. Keep this window open during the demo."
 (
   for attempt in {1..40}; do
     if [[ "$(curl --noproxy '*' -fsS --max-time 1 "$url/api/mode" 2>/dev/null || true)" == offline ]]; then
-      open "$url"
+      open "$url/workforce.html"
       break
     fi
     sleep 0.25
